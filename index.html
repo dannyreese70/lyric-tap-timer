@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="description" content="Tap along with a song in your browser to make a timed .lrc lyrics file. Audio never leaves your computer." />
+    <title>Lyric Tap Timer</title>
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23100f0c'/%3E%3Ctext x='32' y='44' text-anchor='middle' font-size='36' fill='%23e0b33a'%3EL%3C/text%3E%3C/svg%3E" />
+  </head>
+  <body>
+    <div class="wrap">
+      <header class="hero">
+        <div>
+          <span class="badge">Free · Open source</span>
+          <h1>Lyric Tap Timer</h1>
+          <p>Play a song, tap when each line starts, and download a standard <code>.lrc</code> file. Your audio stays in this browser.</p>
+        </div>
+      </header>
+
+      <div class="grid">
+        <section class="panel" aria-labelledby="setup-heading">
+          <h2 id="setup-heading">1. Load a song and lyrics</h2>
+
+          <div class="file-row">
+            <label class="file-btn">
+              Choose audio file
+              <input id="audio-file" type="file" accept="audio/*,.mp3,.wav,.ogg,.m4a,.flac" />
+            </label>
+            <span class="file-name" id="file-name">No file chosen — nothing is uploaded</span>
+          </div>
+
+          <div class="row-2">
+            <label class="field">
+              <span>Artist (optional)</span>
+              <input id="artist" type="text" autocomplete="off" spellcheck="false" />
+            </label>
+            <label class="field">
+              <span>Title (optional)</span>
+              <input id="title" type="text" autocomplete="off" spellcheck="false" />
+            </label>
+          </div>
+
+          <label class="field">
+            <span>Lyrics — one line per row, or paste an existing .lrc</span>
+            <textarea id="lyrics" spellcheck="false"></textarea>
+          </label>
+
+          <div class="btn-row">
+            <button type="button" class="primary" id="load-lyrics">Load lyrics</button>
+            <button type="button" id="load-sample">Sample lyrics</button>
+            <button type="button" id="import-btn">Import .lrc</button>
+            <input id="lrc-file" type="file" accept=".lrc,text/plain" hidden />
+          </div>
+        </section>
+
+        <section class="panel" aria-labelledby="tap-heading">
+          <h2 id="tap-heading">2. Play and tap</h2>
+
+          <div class="player">
+            <div class="btn-row">
+              <button type="button" class="primary" id="play-btn">Play</button>
+              <span class="clock" id="clock">00:00.00</span>
+            </div>
+            <input id="seek" type="range" min="0" max="0" value="0" step="0.01" aria-label="Seek" disabled />
+          </div>
+
+          <div class="tap-wrap">
+            <button type="button" id="tap-btn">Tap</button>
+            <p class="hint">
+              <kbd>Space</kbd> tap
+              · <kbd>P</kbd> play/pause
+              · <kbd>Backspace</kbd> undo
+              · <kbd>[</kbd> <kbd>]</kbd> nudge 0.1s
+            </p>
+          </div>
+
+          <div class="btn-row">
+            <button type="button" id="undo-btn">Undo last tap</button>
+            <button type="button" id="nudge-back">−0.1s</button>
+            <button type="button" id="nudge-fwd">+0.1s</button>
+            <button type="button" class="ghost-danger" id="retake-btn">Retake from here</button>
+          </div>
+
+          <div class="list-head">
+            <h2 style="margin: 12px 0 8px">Lines</h2>
+            <span id="progress">No lines yet</span>
+          </div>
+          <div id="line-list" aria-live="polite"></div>
+
+          <div class="btn-row" style="margin-top: 12px">
+            <button type="button" class="primary" id="download-btn">Download .lrc</button>
+            <button type="button" id="copy-btn">Copy .lrc</button>
+          </div>
+          <p class="status" id="status" role="status"></p>
+        </section>
+      </div>
+
+      <section class="subtitle-dock" aria-label="Preview">
+        <span class="label">Preview — current line</span>
+        <p id="subtitle" class="empty"></p>
+      </section>
+
+      <footer>
+        <p>
+          Privacy: audio and lyrics are handled only in this browser. Nothing is uploaded or tracked.
+          Works offline once the page is saved or opened from disk.
+        </p>
+        <p>
+          The <code>.lrc</code> file works with
+          <a href="https://github.com/dannyreese70/lyric-line-video">lyric-line-video</a>,
+          which burns one lyric line at a time along the bottom of a music video.
+          Source and license:
+          <a href="https://github.com/dannyreese70/lyric-tap-timer">github.com/dannyreese70/lyric-tap-timer</a>
+          (MIT).
+        </p>
+      </footer>
+    </div>
+    <script src="lrc.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
